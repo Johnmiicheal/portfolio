@@ -51,7 +51,7 @@ export const Projects = () => {
       img: "/images/work/brazework.png",
       title: "Braze AI",
       caption: "Coding Agent to automatically fix merge conflicts",
-      path: "https://braze.dev",
+      path: "https://youtu.be/CWsiq4a7Ilw",
     },
     {
       img: "/images/work/flowwork.png",
