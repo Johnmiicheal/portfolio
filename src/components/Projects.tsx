@@ -48,10 +48,16 @@ export const Projects = () => {
 
   const projects = [
     {
+      img: "/images/work/robosocwork.png",
+      title: "NTU AI Robotics Society",
+      caption: "Website for the AI Robotics Society at NTU",
+      path: "https://www.airobosoc-ntu.com",
+    },
+    {
       img: "/images/work/brazework.png",
       title: "Braze AI",
       caption: "Coding Agent to automatically fix merge conflicts",
-      path: "https://braze.dev",
+      path: "https://youtu.be/CWsiq4a7Ilw",
     },
     {
       img: "/images/work/flowwork.png",
@@ -62,20 +68,20 @@ export const Projects = () => {
     {
       img: "/images/work/airwork.png",
       title: "BrandScope (AI Rankia)",
-      caption: "Brand Perception Analysis tool for businesses using AI Search Engines",
+      caption: "Prompt monitoring for businesses using Answer Engines",
       path: "https://brandscope.vercel.app",
     },
     {
       img: "/images/work/greywork-sm.png",
       title: "Greynote Platform",
-      caption: "Web application for K-12 academic and content management",
+      caption: "Web platform for K-12 academic content management",
       path: "https://greynote.app",
     },
     {
       img: "/images/work/greysswork.png",
       title: "Greynote Studio",
       caption:
-        "Comprehensive dashboard for Tutors on Greynote",
+        "Comprehensive platform for Tutors on Greynote",
       path: "https://www.youtube.com/@GreynoteLimited/videos",
     },
     {
@@ -103,12 +109,12 @@ export const Projects = () => {
       path: "https://langgames.vercel.app",
     },
 
-    {
-      img: "/images/work/udcwork.png",
-      title: "Untitled Designers Conference 2024",
-      caption: "Event Day Graphic Designs for UDC24 conference",
-      path: "https://x.com/untitledsgnrs",
-    },
+    // {
+    //   img: "/images/work/udcwork.png",
+    //   title: "Untitled Designers Conference 2024",
+    //   caption: "Event Day Graphic Designs for UDC24 conference",
+    //   path: "https://x.com/untitledsgnrs",
+    // },
 
     {
       img: "/images/work/tabetwork.png",

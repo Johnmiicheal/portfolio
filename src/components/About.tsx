@@ -256,23 +256,29 @@ export const About = () => {
             color="#c2c2c2"
             textAlign={"justify"}
           >
-            I design and engineer interfaces that don’t just look clean — they
-            move fast, scale well, and solve real problems.
+            I design and engineer interfaces that don't just look good — they think, adapt, and perform.
             <br />
             <br />
-            Most developers ignore design. Most designers avoid code. I live in
-            the middle, turning rough ideas into production-ready web and mobile
-            apps that users actually enjoy using. Right now, I’m studying for my Masters in Software Engineering at {" "}
+            My work sits at the intersection of design, engineering, and AI. I build products that feel intuitive, move fast, and scale intelligently — from elegant frontends to AI-powered systems that learn from user behavior.
+            <br />
+            <br />
+            While most developers skip design and most designers avoid code, I bridge both worlds — translating complex ideas into functional, human-centered experiences driven by intelligent systems.
+            <br />
+            <br />
+            I'm currently pursuing my Master's in Software Engineering at{" "}
             <Link href="https://www.ntu.ac.uk" color="pink.300" target="_blank">
               Nottingham Trent University
             </Link>.
             <br />
             <br />
-            When I’m not coding, I’m watching{" "}
+            When I'm not building, I'm probably watching{" "}
             <Link href="https://myanimelist.net/profile/neopnk" target="_blank" color="pink.300">
               anime
             </Link>
-            , enjoying Mo Salah, Isak and the rest of the boys play for Liverpool, or breaking my controller on EA FC and NBA 2K.
+            , cheering for Liverpool, or breaking controllers on EA FC. Currently exploring the {" "}
+            <Link href="https://www.playstation.com/en-us/games/ghost-of-yotei/" target="_blank" color="pink.300">
+            land of Yotei{" "}
+            </Link>.
           </Text>
         </Flex>
         </motion.div>
