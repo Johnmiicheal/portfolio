@@ -32,7 +32,7 @@ export const Projects = () => {
       opacity: 1,
       transition: {
         staggerChildren: 0.1,
-        delayChildren: 0.2,
+        delayChildren: 0,
       },
     },
   };
@@ -47,6 +47,12 @@ export const Projects = () => {
   };
 
   const projects = [
+    {
+      img: "/images/work/mazework.png",
+      title: "Mazebox",
+      caption: "Hackathon Project for Hack-a-duck 2025",
+      path: "https://mazebox.vercel.app",
+    },
     {
       img: "/images/work/robosocwork.png",
       title: "NTU AI Robotics Society",
@@ -102,20 +108,12 @@ export const Projects = () => {
       caption: "Find roommates and apartments, create new memories",
       path: "https://github.com/johnmiicheal/nest",
     },
-    {
-      img: "/images/work/langwork.png",
-      title: "Rive Animations",
-      caption: "2D Illustration + Animations",
-      path: "https://langgames.vercel.app",
-    },
-
     // {
-    //   img: "/images/work/udcwork.png",
-    //   title: "Untitled Designers Conference 2024",
-    //   caption: "Event Day Graphic Designs for UDC24 conference",
-    //   path: "https://x.com/untitledsgnrs",
+    //   img: "/images/work/langwork.png",
+    //   title: "Rive Animations",
+    //   caption: "2D Illustration + Animations",
+    //   path: "https://langgames.vercel.app",
     // },
-
     {
       img: "/images/work/tabetwork.png",
       title: "Tabetai",
@@ -142,7 +140,7 @@ export const Projects = () => {
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: true, amount: 0.1 }}
         variants={staggerContainer}
         style={{ width: "100%" }}
       >
@@ -190,7 +188,7 @@ export const Projects = () => {
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.3 }}
+        viewport={{ once: true, amount: 0.1 }}
         variants={fadeInUp}
         style={{ width: "100%" }}
       >
