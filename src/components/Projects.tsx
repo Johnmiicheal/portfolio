@@ -75,7 +75,7 @@ export const Projects = () => {
       img: "/images/work/airwork.png",
       title: "BrandScope (AI Rankia)",
       caption: "Prompt monitoring for businesses using Answer Engines",
-      path: "https://brandscope.vercel.app",
+      path: "https://usebrandscope.vercel.app",
     },
     {
       img: "/images/work/greywork-sm.png",
