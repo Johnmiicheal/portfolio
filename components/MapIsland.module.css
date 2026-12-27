@@ -1,0 +1,28 @@
+/* At the top in the middle, where the eye goes first and the map has nothing much. */
+.dock { position: absolute; top: 1.5rem; left: 0; right: 0; z-index: 30; display: flex; justify-content: center; pointer-events: none; }
+
+/* The shadow goes on the outside, so cutting the brick to size doesn't cut it off. */
+.island { filter: drop-shadow(0 6px 10px rgb(8 10 20 / .28)); }
+
+/*
+ * Its size is set as it moves, a whole stud at a time. Anything past the sides is cut off, so the studs of the brick it is
+ * growing into stay hidden until it gets there. The studs stand up above the top, so the top is left alone.
+ */
+.shape { position: relative; width: 0; height: 0; clip-path: inset(-24px 0 0 0); }
+
+/* What it says sits on the front, in the middle, at its own size, whatever the brick is doing round it. */
+.held {
+  position: absolute; z-index: 2; top: calc(12px + 12px); left: 50%; translate: -50% 0; width: max-content; max-width: min(440px, calc(100vw - 2 * 14rem));
+  display: flex; align-items: center; gap: 14px; color: #fff;
+}
+
+/* The place's own colour, as a one-stud brick. */
+.swatch { position: relative; flex: none; width: 22px; height: 20px; margin-top: 5px; border-radius: 2px; background: linear-gradient(180deg, var(--top) 0 5px, var(--base) 5px 72%, var(--bottom)); }
+.swatch::before { content: ""; position: absolute; left: 4px; right: 4px; top: -5px; height: 6px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, var(--bottom), var(--top) 50%, var(--bottom)); }
+
+.words { display: grid; gap: 3px; min-width: 0; }
+.words strong { font: 400 24px/1 var(--font-label); white-space: nowrap; }
+.words span { font: 500 14px/1.32 var(--font-text); opacity: .78; text-wrap: pretty; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.gold { flex: none; display: flex; align-items: center; gap: 6px; align-self: start; margin-top: 2px; font: 400 18px/1 var(--font-label); color: #ffd23c; }
+.gold i { width: 11px; height: 11px; border-radius: 50%; background: linear-gradient(180deg, #ffe07a, #e0a11b); box-shadow: inset 0 1px 1px rgb(255 255 255 / .8); }

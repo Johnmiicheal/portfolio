@@ -1,0 +1,15 @@
+/* A key goes down and comes back up, one after the other, until you try it. */
+.key { display: block; min-width: 46px; animation: tap 2.4s infinite both; }
+.key[data-wide] { min-width: 132px; }
+.key[data-down] { animation: none; translate: 0 5px; }
+@keyframes tap {
+  0%, 20%, 100% { translate: 0 0; animation-timing-function: cubic-bezier(.6, 0, .8, .2); }
+  7%, 11% { translate: 0 5px; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+}
+
+.arrows { display: grid; grid-template-columns: repeat(3, 46px); gap: 2px; }
+.arrows > :first-child { grid-column: 2; }
+.arrows > :nth-child(2) { grid-column: 1; }
+.gap { width: 14px; }
+
+@media (prefers-reduced-motion: reduce) { .key { animation: none; } }

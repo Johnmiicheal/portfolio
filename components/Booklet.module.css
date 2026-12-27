@@ -1,0 +1,68 @@
+/* A stack of bricks nine studs wide, standing where its button was: a lid, a page, and a row of buttons it all stands on. */
+.booklet {
+  position: absolute; top: 1.25rem; left: 1.5rem; bottom: 1.25rem; width: 384px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  pointer-events: none;
+  visibility: hidden; opacity: 0; transform: translateY(14px);
+  transition: opacity 160ms ease-out, transform 160ms ease-in, visibility 0s 160ms;
+}
+.booklet[data-open] { visibility: visible; opacity: 1; transform: none; transition-duration: 0s; transition-delay: 0s; }
+.booklet[data-open] > * { pointer-events: auto; }
+.booklet nav { flex: none; display: flex; gap: 2px; margin-top: 12px; }
+
+.title { margin: 0; font-size: var(--title); line-height: .9; text-wrap: balance; }
+.title small { display: block; margin-top: .375rem; font: 600 .8125rem/1.05 var(--font-text); opacity: .72; }
+
+/* Scrolls behind the lid. The extra top room is where the first brick slides under it. */
+.sheet { position: relative; z-index: 45; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; margin-top: -12px; padding-top: 12px; }
+.sheet h3 { margin: 0 0 .625rem; font-size: var(--label); line-height: 1; }
+/* However long the page gets, the brick that folds it up again stays in reach. */
+.sheet .toggle { position: sticky; bottom: 0; z-index: 1; }
+.sheet p { margin: 0; font: 500 1.0625rem/1.45 var(--font-text); text-wrap: pretty; }
+.sheet p a { color: inherit; font-weight: 700; text-underline-offset: .15em; text-decoration-thickness: 2px; }
+
+.link { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; padding: .75rem 1.125rem .8125rem; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; }
+.link svg { flex: none; transition: transform .14s cubic-bezier(.34, 1.56, .64, 1); }
+a.link:hover svg { transform: translateX(4px); }
+button.link:hover svg { transform: translateY(-3px); }
+.link:focus-visible, .wall a:focus-visible { outline-offset: -4px; box-shadow: none; }
+.side { display: flex; gap: 2px; }
+.side > * { flex: 1 1 auto; }
+
+/* The bricks above ride up as this opens. */
+.fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 360ms cubic-bezier(.3, .9, .3, 1); }
+.fold[data-open] { grid-template-rows: 1fr; }
+.fold > div { min-height: 0; overflow: hidden; margin-top: -12px; padding-top: 12px; }
+.fold:not([data-open]) > div { visibility: hidden; transition: visibility 0s 360ms; }
+
+.picture { display: block; width: calc(100% - 20px); height: auto; margin: 10px 10px 12px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 2px; }
+
+.parts { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; }
+.parts li { display: grid; justify-items: start; gap: .25rem; font: 700 .875rem/1.2 var(--font-text); }
+.parts svg { display: block; max-width: 100%; }
+
+/* Every place is a brick in one wall, as wide as its name. */
+.wall { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 2px; }
+/* Only the brick lifts. Where you point stays put, or the brick would leave the pointer behind and drop straight back. Lifted, it is on top of the row above. */
+.wall li { position: relative; flex: 1 1 auto; }
+.wall li > * { transition: translate .18s cubic-bezier(.34, 1.56, .64, 1), filter .18s; }
+.wall li:hover, .wall li:focus-within { z-index: 60; }
+.wall li:hover > *, .wall li:focus-within > * { translate: 0 -4px; filter: drop-shadow(0 4px 3px rgb(20 22 30 / .22)); }
+.wall a { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .625rem .875rem .6875rem; color: inherit; white-space: nowrap; text-decoration: none; }
+/* The gold brick from there is yours. */
+.wall a[data-found]::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(180deg, #ffe07a, #e0a11b); box-shadow: inset 0 1px 1px rgb(255 255 255 / .8), 0 0 0 1.5px rgb(0 0 0 / .22); }
+
+.job { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .25rem 1rem; margin: -.25rem 0 -.375rem; font: 500 .9375rem/1.2 var(--font-text); }
+.job strong { font: 400 var(--label)/1 var(--font-label); }
+.job span:last-child { grid-column: 1 / -1; opacity: .85; }
+.job span:nth-child(2) { font-variant-numeric: tabular-nums; }
+
+.apart { display: flex; align-items: center; gap: 1rem; padding: .25rem 1.125rem .375rem; }
+.apart input { flex: 1; min-width: 0; height: 2rem; margin: 0; appearance: none; background: none; }
+.apart input::-webkit-slider-runnable-track { height: 6px; border-radius: 1px; background: rgb(20 20 28 / .16); box-shadow: inset 0 1px 1px rgb(0 0 0 / .2); }
+.apart input::-moz-range-track { height: 6px; border-radius: 1px; background: rgb(20 20 28 / .16); }
+/* The handle is a little brick too: lit top, front, band. */
+.apart input::-webkit-slider-thumb { appearance: none; width: 30px; height: 24px; margin-top: -10px; border: 0; border-radius: 2px; background: linear-gradient(180deg, #ff7847 0 5px, #ffa98a 5px 6px, #f24e1e 6px 20px, #ae3106 20px); box-shadow: 0 1px 3px rgb(30 32 40 / .35); }
+.apart input::-moz-range-thumb { width: 30px; height: 24px; border: 0; border-radius: 2px; background: linear-gradient(180deg, #ff7847 0 5px, #ffa98a 5px 6px, #f24e1e 6px 20px, #ae3106 20px); }
+
+@media (prefers-reduced-motion: reduce) { .booklet, .fold, .wall li > * { transition: none; } }

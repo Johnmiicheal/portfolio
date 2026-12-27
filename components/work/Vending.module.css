@@ -1,0 +1,16 @@
+/* The machine's side of the page. It stays put while the projects scroll by. */
+.side { position: sticky; top: 0; height: 100dvh; min-height: 620px; background: #f4f4f1; font-family: var(--font-text); }
+/* Clear of the pages listed in the top right corner at the top, and of its caption at the foot. */
+.stand { position: absolute; inset: 0; margin: 0; }
+/* Unseen until its first picture is drawn, then there at once: what it does next is its own entrance, rising out of the floor. */
+.canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .18s var(--ease-out); }
+.canvas[data-ready] { opacity: 1; }
+.stand figcaption { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; color: var(--ink-soft); font-size: 13px; letter-spacing: -.005em; pointer-events: none; }
+/* The same projects as buttons, for the keyboard and for anything that reads the page aloud: there, but not seen. */
+.codes ol { margin: 0; padding: 0; list-style: none; }
+.codes button { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Reached by the keyboard, it says so: a label under the machine, in the same place as the caption. */
+.codes button:focus-visible {
+  left: 50%; bottom: 14px; width: auto; height: auto; margin: 0; padding: 7px 12px; overflow: visible; clip-path: none; translate: -50% 0;
+  border-radius: 9px; background: #141414; color: #fff; font: 500 13px/1 var(--font-text); outline-offset: 3px;
+}

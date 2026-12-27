@@ -1,0 +1,67 @@
+/*
+ * One screen, no scrolling: the words at the top, a little tighter than the other centred pages, and the meadow filling
+ * whatever is left below them. On a screen too short for both, it scrolls rather than crushing either.
+ */
+.screen { display: flex; flex-direction: column; height: 100dvh; min-height: 740px; background: #fff; }
+.screen .main { flex: none; min-height: 0; padding: 84px 40px 0; }
+.screen .lead { font-size: 46px; }
+.screen .rule { margin: 24px 0 18px; }
+/*
+ * The words about him, set to be read, at the size and width they always were: both edges straight, the last line of each
+ * paragraph left where it falls; more room between lines, a clear gap between paragraphs, a darker grey; and the breaks
+ * chosen so no line is left with a word on its own.
+ */
+.screen .text p {
+  margin: 0 auto 14px; color: #55554f; line-height: 1.62; letter-spacing: -.008em;
+  text-align: justify; text-align-last: left; text-justify: inter-word; text-wrap: pretty; font-kerning: normal; hanging-punctuation: first;
+}
+.screen .text p:last-child { margin-bottom: 0; }
+.screen .lists { gap: 22px; margin-top: 26px; }
+.screen .rows li { padding: 3px 0; }
+/*
+ * Each company's and school's mark, in a box with corners like an app's: rounder through the corner than a plain round
+ * corner, where the browser can do that, and an ordinary round corner where it can't. No edge to it, only its own colour.
+ * It isn't there until its row is pointed at: then it pops in beside the row, out in the margin, so nothing in the row
+ * moves to make room for it.
+ */
+.screen .rows li { position: relative; }
+.mark {
+  position: absolute; right: calc(100% + 12px); top: 50%; display: grid; place-items: center; width: 30px; height: 30px; margin-top: -15px; overflow: hidden;
+  border-radius: 30%; background: #f1f1ee; color: var(--ink-soft); pointer-events: none;
+  opacity: 0; scale: .9; filter: blur(3px); transform-origin: 100% 50%;
+  transition: opacity .12s var(--ease-out), scale .12s var(--ease-out), filter .12s var(--ease-out);
+}
+@supports (corner-shape: squircle) { .mark { border-radius: 44%; corner-shape: squircle; } }
+.mark img { display: block; width: 100%; height: 100%; padding: 4px; object-fit: contain; }
+.mark[data-full] img { padding: 0; object-fit: cover; }
+.mark[data-dark] { background: #0f0f12; }
+@media (hover: hover) and (pointer: fine) {
+  .screen .rows li:hover .mark { opacity: 1; scale: 1; filter: none; transition-duration: var(--pop); }
+}
+@media (prefers-reduced-motion: reduce) { .mark { scale: 1; filter: none; transition: opacity .12s linear; } }
+.screen .meadow { flex: 1; height: auto; min-height: 220px; margin-top: 8px; }
+/* A shorter screen: tighter still, so the meadow keeps its room and nothing scrolls. */
+@media (max-height: 900px) {
+  .screen { min-height: 640px; }
+  .screen .main { padding-top: 62px; }
+  .screen .lead { font-size: 40px; }
+  .screen .rule { margin: 16px 0 12px; }
+  .screen .text p { margin-bottom: 12px; line-height: 1.58; }
+  .screen .lists { gap: 14px; margin-top: 16px; }
+  .screen .rows li { padding: 1px 0; }
+  .screen .meadow { min-height: 190px; margin-top: 4px; }
+}
+@media (max-height: 800px) {
+  .screen { min-height: 620px; }
+  .screen .main { padding-top: 46px; }
+  .screen .lead { font-size: 34px; }
+  .screen .text p { font-size: 14px; line-height: 1.48; margin-bottom: 8px; }
+  .screen .lists { gap: 10px; margin-top: 10px; }
+  .screen .meadow { min-height: 150px; }
+}
+@media (max-height: 760px) {
+  .screen { min-height: 600px; }
+  .screen .main { padding-top: 46px; }
+  .screen .lead { font-size: 34px; }
+  .screen .meadow { min-height: 150px; }
+}

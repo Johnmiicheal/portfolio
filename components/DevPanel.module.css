@@ -1,0 +1,13 @@
+/* Top right, out of the way of the count, the commentary and the buttons. It scrolls if it gets long. */
+.panel {
+  position: fixed; top: 1rem; right: 1rem; z-index: 90; width: 320px; max-height: calc(100dvh - 7.5rem); overflow-y: auto; overscroll-behavior: contain;
+  border-radius: 6px; box-shadow: 0 6px 24px rgb(8 12 24 / .35); scrollbar-width: thin;
+  --tp-base-background-color: hsl(230 10% 13% / .94);
+  --tp-container-background-color: hsl(230 8% 22% / .9);
+  --tp-button-background-color: hsl(48 92% 52%);
+  --tp-button-background-color-hover: hsl(48 96% 60%);
+  --tp-button-background-color-active: hsl(46 90% 44%);
+  --tp-button-foreground-color: hsl(45 90% 12%);
+  --tp-groove-foreground-color: hsl(48 92% 52%);
+}
+.panel[hidden] { display: none; }
