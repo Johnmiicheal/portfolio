@@ -6,14 +6,14 @@ import { Mosaic } from "@/components/home/Mosaic";
 import { hop, hops } from "@/components/Hop";
 import { TURN, Turn } from "@/components/Turn";
 import { GREYNOTE, HISTORY, LUA } from "@/content/site";
+import { seo } from "@/lib/seo";
 import styles from "../centred.module.css";
 import fit from "./about.module.css";
 
-export const metadata: Metadata = {
-  title: "About, Johnmicheal",
-  description: "Johnmicheal designs and engineers software: AI agents, web apps and games. Where he has worked and studied.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = seo(
+  "/about", "About, Johnmicheal",
+  "Johnmicheal designs and engineers software: AI agents, web apps and games. Where he has worked and studied.",
+);
 
 const away = { target: "_blank", rel: "noreferrer" } as const;
 

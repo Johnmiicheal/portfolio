@@ -6,14 +6,11 @@ import { Mosaic } from "@/components/home/Mosaic";
 import { hop, hops } from "@/components/Hop";
 import { Turn } from "@/components/Turn";
 import { EMAIL, LINKS } from "@/content/site";
+import { seo } from "@/lib/seo";
 import styles from "../centred.module.css";
 import split from "./contact.module.css";
 
-export const metadata: Metadata = {
-  title: "Contact, Johnmicheal",
-  description: "Email Johnmicheal, or find him on X, GitHub and LinkedIn.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = seo("/contact", "Contact, Johnmicheal", "Email Johnmicheal, or find him on X, GitHub and LinkedIn.");
 
 /**
  * How to reach him, and what time it is where he is, so you know when to expect an answer: on the left a London phone box

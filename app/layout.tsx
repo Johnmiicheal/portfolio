@@ -6,6 +6,8 @@ import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
 import { Sounds } from "@/components/Sounds";
 import { BackHome } from "@/components/work/BackHome";
+import { LINKS, LUA } from "@/content/site";
+import { NAME, seo, SITE } from "@/lib/seo";
 import { cursorStyles } from "./cursors";
 import "./globals.css";
 
@@ -24,16 +26,32 @@ const sign = Bungee({ weight: "400", subsets: ["latin"], preload: false, display
 const heavy = Titan_One({ weight: "400", subsets: ["latin"], preload: false, display: "swap", variable: "--font-heavy" });
 const fun = [comic, fat, marker, round, sign, heavy];
 
-const title = "Johnmicheal";
 const description = "Johnmicheal designs and engineers software: AI agents, web apps and games. Everything he has made, and a playground built out of bricks.";
 
+/** The home page's own, and what every page starts from. Each page says the rest for itself (see `seo`). */
 export const metadata: Metadata = {
-  metadataBase: new URL("https://johnmicheal.xyz"),
-  title,
+  metadataBase: new URL(SITE),
+  ...seo("/", `${NAME}, design engineer`, description),
+  authors: [{ name: NAME, url: SITE }],
+  creator: NAME,
+};
+
+/**
+ * Who he is, in the form search engines read: his name, what he does, where he works, and the other places he is, so
+ * they know those are all the same person.
+ */
+const PERSON = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: NAME,
+  alternateName: "Johnmicheal",
+  url: SITE,
+  image: `${SITE}/og.jpg`,
+  jobTitle: "Design engineer",
   description,
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: "Johnmicheal", title, description, url: "/" },
-  twitter: { card: "summary_large_image", title, description },
+  worksFor: { "@type": "Organization", name: "Lua AI", url: LUA },
+  address: { "@type": "PostalAddress", addressLocality: "London", addressCountry: "GB" },
+  sameAs: LINKS.map((l) => l.href),
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
@@ -50,6 +68,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION }} />
         <style dangerouslySetInnerHTML={{ __html: cursorStyles }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON).replace(/</g, "\\u003c") }} />
       </head>
       <body>
         {/*

@@ -7,13 +7,13 @@ import { type Stocked, Vending } from "@/components/work/Vending";
 import { partsList } from "@/content/book";
 import { FEATURED, MORE } from "@/content/site";
 import { MODELS, type ModelId } from "@/lib/bricks/models";
+import { seo } from "@/lib/seo";
 import styles from "./work.module.css";
 
-export const metadata: Metadata = {
-  title: "Work, Johnmicheal",
-  description: "What Johnmicheal has designed and built since 2022.",
-  alternates: { canonical: "/work" },
-};
+export const metadata: Metadata = seo(
+  "/work", "Projects, Johnmicheal",
+  "What Johnmicheal has designed and built since 2022: AI agents, web apps and games, each one a brick model in a vending machine.",
+);
 
 const away = { target: "_blank", rel: "noreferrer" } as const;
 

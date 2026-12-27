@@ -4,12 +4,12 @@ import { Turn } from "@/components/Turn";
 import { Playset } from "@/components/Playset";
 import { partsList, type PartsLists } from "@/content/book";
 import { MODELS } from "@/lib/bricks/models";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "The playground, Johnmicheal",
-  description: "Everything Johnmicheal has made, as an island built out of bricks. Walk around it, race round it, or knock it down.",
-  alternates: { canonical: "/playground" },
-};
+export const metadata: Metadata = seo(
+  "/playground", "The playground, Johnmicheal",
+  "Everything Johnmicheal has made, as an island built out of bricks. Walk around it, race round it, or knock it down.",
+);
 /** The sea, round the edges of the screen too. */
 export const viewport: Viewport = { themeColor: "#1a73c4", viewportFit: "cover" };
 
