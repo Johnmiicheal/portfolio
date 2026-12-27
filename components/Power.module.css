@@ -1,0 +1,17 @@
+/* The island moves this to a spot over his head, so its bottom middle is at 0, 0. */
+.over { position: absolute; left: 0; top: 0; width: 0; height: 0; display: flex; align-items: end; justify-content: center; pointer-events: none; opacity: 0; transition: opacity .16s .22s; }
+.over[data-on] { opacity: 1; transition: opacity .06s; }
+
+/* A dark plate, and a small brick with one stud for every step. */
+.tray { display: flex; gap: 2px; padding: 9px 5px 5px; margin-bottom: 12px; border-radius: 3px; background: linear-gradient(180deg, #404046, #1e1e21 40%, #0a0a0c); box-shadow: 0 2px 4px rgb(10 12 16 / .35); }
+.tray i { position: relative; display: block; width: 18px; height: 16px; border-radius: 1px; background: #34343a; box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
+.tray i::before { content: ""; position: absolute; left: 4px; right: 4px; top: -4px; height: 5px; border-radius: 2px 2px 0 0; background: inherit; filter: brightness(1.12); }
+.tray i[data-on] {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--c), white 24%) 0 2px, var(--c) 2px 72%, color-mix(in oklab, var(--c), black 26%));
+  animation: click .16s cubic-bezier(.3, .7, .4, 1);
+}
+.over[data-full] .tray { animation: shake .09s linear infinite alternate; }
+
+@keyframes click { from { transform: translateY(-9px); } }
+@keyframes shake { from { transform: translate(-1px, 0); } to { transform: translate(1px, -1px); } }
+@media (prefers-reduced-motion: reduce) { .tray i[data-on], .over[data-full] .tray { animation: none; } }

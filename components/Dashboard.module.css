@@ -1,0 +1,13 @@
+.top { position: absolute; top: 1.25rem; left: 0; right: 0; display: flex; justify-content: center; gap: 1rem; pointer-events: none; }
+.lights { display: flex; gap: 10px; padding: 6px 2px; }
+.lights i { width: 30px; height: 30px; border-radius: 50%; background: #3a1210; box-shadow: inset 0 2px 3px rgb(0 0 0 / .6); }
+.lights i[data-on] { background: radial-gradient(circle at 40% 32%, #ff8d7f, #ff2418 55%, #c01008); box-shadow: 0 0 18px rgb(255 50 30 / .75), inset 0 1px 1px rgb(255 255 255 / .6); }
+.news { display: block; padding: 4px 6px; font-size: var(--title); }
+
+.dash { position: absolute; left: 0; right: 0; bottom: 1.25rem; display: flex; align-items: end; justify-content: center; gap: 2px; pointer-events: none; font-variant-numeric: tabular-nums; }
+.dash button { pointer-events: auto; margin-left: 1rem; }
+.big { display: grid; justify-items: center; gap: 3px; font-size: var(--title); line-height: .8; padding: 4px 0 1px; }
+.big small { font: 600 .75rem/1 var(--font-text); opacity: .75; }
+/* The numbers change all the time, so the bricks must not. */
+.big[data-speed] { min-width: 58px; }
+.big[data-time] { min-width: 74px; }

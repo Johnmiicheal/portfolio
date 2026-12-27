@@ -1,0 +1,36 @@
+/* One screen, no scrolling: the sign fills it, and the words sit in its corners, over it. */
+.home { position: relative; height: 100dvh; overflow: hidden; background: #f4f4f1; color: #141414; font-family: var(--font-text); }
+
+/* What he does, small, over his name, big. */
+.name { position: absolute; z-index: 2; top: 40px; left: 40px; pointer-events: none; }
+.label { margin: 0 0 10px; color: var(--ink-soft); font: 500 15px/1 var(--font-text); letter-spacing: -.01em; }
+.lead { margin: 0; font: 500 44px/1.05 var(--font-text); letter-spacing: -.03em; white-space: nowrap; }
+
+/* Three things about him along the bottom, each under a fine line. */
+.facts { position: absolute; z-index: 2; left: 40px; bottom: 36px; display: grid; grid-template-columns: 150px 214px 150px; gap: 22px; margin: 0; pointer-events: none; }
+.facts div { padding-top: 12px; border-top: 1px solid #d9d9d3; }
+/* On a smaller screen the sign takes more of the width, so the facts pull in to stay clear of its plate. */
+@media (max-width: 1366px) { .facts { grid-template-columns: 108px 214px 108px; gap: 18px; } }
+.facts dt { margin-bottom: 8px; color: var(--ink-soft); font: 500 13px/1 var(--font-text); letter-spacing: -.005em; }
+.facts dd { margin: 0; font-size: 15px; line-height: 1.35; letter-spacing: -.015em; }
+.facts a { pointer-events: auto; color: inherit; text-decoration: underline; text-decoration-color: #c9c9c2; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color .18s ease-out; }
+.facts a:hover { text-decoration-color: #141414; }
+/* The same small arrow as every link that goes somewhere, sliding in when pointed at. */
+.facts a { position: relative; }
+.facts a::after {
+  content: ""; position: absolute; right: -.5em; top: -.16em; width: .44em; height: .44em; background: currentColor; opacity: 0; translate: -3px 3px; pointer-events: none;
+  -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+  transition: translate var(--pop) var(--ease-nudge), opacity .14s var(--ease-out);
+}
+.facts a:hover::after { opacity: 1; translate: 0 0; }
+.home { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M3.5 2H8v4.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+
+/* Under the instructions until the sign has been built, then they come in from the edges: a long glide that settles
+   softly, and a quicker fade, the facts a beat after the name. */
+.name, .facts { transition: opacity .34s var(--ease-fade), translate var(--enter) var(--ease-enter); }
+.facts { transition-delay: .12s; transition-duration: var(--fade), var(--enter); }
+:global(html[data-intro]) .name { opacity: 0; translate: -48px 0; }
+:global(html[data-intro]) .facts { opacity: 0; translate: 0 24px; }
+/* A sign has been chosen: they get out of the way while the camera flies in at it. */
+:global(html[data-leaving]) .name, :global(html[data-leaving]) .facts { opacity: 0; transition: opacity .2s var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .name, .facts { transition: none; } }

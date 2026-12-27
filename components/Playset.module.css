@@ -1,0 +1,42 @@
+.room { position: fixed; inset: 0; overflow: clip; background: #1a73c4; }
+
+.table {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  touch-action: none; user-select: none; -webkit-user-select: none; outline: none;
+  opacity: 0;
+}
+[data-state="ready"] > .table { opacity: 1; }
+
+/* Only shows if there is something to wait for. */
+.wait { position: absolute; inset: 0; margin: auto; width: 180px; height: 115px; background: url("/brick.webp") center / contain no-repeat; animation: appear .2s .5s both, hop 1s .5s infinite; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes hop {
+  0%, 100% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  38% { transform: translateY(-54px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, .85, .4); }
+  72% { transform: scale(1.05, .93); animation-timing-function: ease-out; }
+}
+.note { position: absolute; left: 0; right: 0; top: calc(50% + 86px); margin: 0; text-align: center; color: #fff; font: 600 18px/1.4 var(--font-text), system-ui, sans-serif; animation: appear .3s both; }
+/* For a browser that can't draw the island: a picture of the name instead. */
+.name { position: absolute; inset: 0 5vw 12vh calc(384px + 5vw); background: url("/name.webp") center / contain no-repeat; }
+
+.controls { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 1.25rem; display: flex; align-items: end; pointer-events: none; }
+.controls button, .help button { pointer-events: auto; }
+/* What you can do right now, in the middle at the bottom. */
+.help { position: absolute; left: 0; right: 0; bottom: 1.25rem; display: flex; align-items: end; justify-content: center; gap: 1.25rem; pointer-events: none; }
+
+.driving { position: absolute; inset: 0; pointer-events: none; }
+/* Big enough to read while you watch the ball. */
+.shout { position: absolute; left: 0; right: 0; top: 4.5rem; display: flex; justify-content: center; pointer-events: none; --label: 37.3333px; }
+.lesson { position: absolute; left: 0; right: 0; bottom: 6.5rem; display: flex; justify-content: center; }
+
+/* Bricks pushed up against each other, with the seam you'd see between real ones. */
+.tools { display: flex; flex: none; gap: 2px; }
+.tools + .tools:not([data-right]) { margin-left: 2px; }
+.tools[data-right] { margin-left: auto; }
+.tools[data-new] > :first-child { animation: look .9s .25s cubic-bezier(.3, .7, .4, 1); }
+@keyframes look { 0%, 40%, 100% { translate: 0 0; rotate: 0deg; } 18% { translate: 0 -18px; rotate: -3deg; } 58% { translate: 0 -7px; rotate: 1.5deg; } }
+
+.count { position: absolute; top: 1.25rem; left: 1.5rem; pointer-events: none; }
+.count i { display: inline-block; width: 16px; height: 16px; margin-right: .5rem; border-radius: 50%; vertical-align: -2px; background: linear-gradient(180deg, #ffe07a, #e0a11b); box-shadow: inset 0 1px 1px rgb(255 255 255 / .8), 0 1px 1px rgb(0 0 0 / .3); }
+
+@media (prefers-reduced-motion: reduce) { .tools[data-new] > :first-child { animation: none; } .wait { animation: appear .2s .5s both; } }

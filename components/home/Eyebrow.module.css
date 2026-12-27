@@ -1,0 +1,28 @@
+/*
+ * The line over the name. It alone in the heading can be pointed at; a little room round it, and out to where the sticker
+ * lands, so the pointer doesn't lose it at the edge of the letters.
+ */
+.eyebrow { position: relative; width: fit-content; pointer-events: auto; cursor: default; }
+.eyebrow::after { content: ""; position: absolute; inset: -8px -58px -8px -8px; }
+
+/* The fourth thing, after the others on the same line. It takes up no room, so nothing moves to make way for it. */
+.more { position: absolute; top: 50%; left: 100%; display: flex; align-items: center; gap: .34em; padding-left: .34em; translate: 0 -50%; pointer-events: none; }
+.slash { opacity: 0; transition: opacity var(--hover) var(--ease-hover); }
+
+/*
+ * The logo as a sticker: a white edge cut round it, a little shadow under it. Gone, it is small, turned back and clear;
+ * pointed at, it is slapped on, a bit too far and back, landing crooked. Going is quicker than coming.
+ */
+.lego {
+  width: 28px; height: 28px; border-radius: 4px; box-shadow: 0 0 0 2.5px #fff, 0 0 0 3px rgb(0 0 0 / .08), 0 3px 7px rgb(0 0 0 / .2);
+  opacity: 0; scale: .5; rotate: -26deg;
+  transition: opacity .12s var(--ease-out), scale .14s var(--ease-out), rotate .14s var(--ease-out);
+}
+.eyebrow:hover .slash { opacity: 1; }
+.eyebrow:hover .lego {
+  opacity: 1; scale: 1; rotate: 9deg;
+  transition: opacity .1s var(--ease-out), scale .38s cubic-bezier(.34, 1.56, .64, 1), rotate .46s cubic-bezier(.34, 1.8, .64, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lego, .eyebrow:hover .lego { scale: 1; rotate: 9deg; transition: opacity .15s linear; }
+}

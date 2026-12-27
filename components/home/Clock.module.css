@@ -1,0 +1,2 @@
+.clock { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink-soft); font-size: 14px; font-variant-numeric: tabular-nums; }
+.clock svg { width: 15px; height: 15px; }

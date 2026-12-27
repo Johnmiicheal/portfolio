@@ -1,0 +1,61 @@
+/*
+ * Two sides: a wall of everything he has made on the left, and on the right, staying put as the wall scrolls by, the vending
+ * machine that holds each of them as a model in bricks.
+ */
+.work {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(440px, 41vw, 640px); min-height: 100dvh;
+  background: #fff; color: #141414; font-family: var(--font-text); font-size: 15px; line-height: 1.5; letter-spacing: -.015em;
+}
+/* Clear on the left of the button home, which stays in its corner as the wall scrolls by under it. */
+.words { padding: 88px 56px 200px 104px; }
+
+/* The title, and the brick beside it. The button home is above it, in its place in the corner as on every page. */
+.head { display: flex; align-items: center; gap: 22px; margin-bottom: 60px; }
+.lead { margin: 0; font: 500 40px/1.1 var(--font-text); letter-spacing: -.03em; }
+/* The brick that flew here from the street sign, beside the heading. */
+.brick { width: 58px; height: auto; }
+
+/*
+ * The wall: two columns of cards, a picture and under it what it is. The right-hand column hangs a little lower than the
+ * left, so the two never line up into rows and the eye runs down the wall, not across it.
+ */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 36px; align-items: start; margin: 0; padding: 0; list-style: none; }
+.project { scroll-margin: 40px; }
+.project:nth-child(even) { translate: 0 76px; }
+
+/* The picture, in the shape it had on the old site, filled from the top. Pointed at, it lifts. */
+.card {
+  display: block; aspect-ratio: 440 / 380; border-radius: 14px; overflow: hidden; background: #f1f1ee;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 14px 28px -20px rgb(20 20 20 / .3);
+  transition: transform .26s var(--ease-out), box-shadow .26s var(--ease-out);
+}
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.project:hover .card, .project[data-lit] .card { transform: translateY(-5px); box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 28px 44px -24px rgb(20 20 20 / .42); }
+/* Vended from the machine, its card answers: a quick press down and back, a ring round it for a moment. */
+.project[data-vended] .card { animation: vended .7s var(--ease-out); }
+@keyframes vended {
+  0% { transform: scale(.965); box-shadow: 0 0 0 3px #f5c211, 0 14px 28px -20px rgb(20 20 20 / .3); }
+  45% { transform: scale(1.012) translateY(-5px); box-shadow: 0 0 0 3px #f5c211, 0 28px 44px -24px rgb(20 20 20 / .42); }
+  100% { transform: none; box-shadow: 0 0 0 1px rgb(0 0 0 / .05), 0 14px 28px -20px rgb(20 20 20 / .3); }
+}
+
+.about { padding: 14px 2px 0; }
+.about h2 { margin: 0; font: 500 18px/1.25 var(--font-text); letter-spacing: -.015em; }
+.caption { margin: 2px 0 8px; color: #74746f; font-size: 14px; line-height: 1.4; }
+.go {
+  display: inline-flex; align-items: center; gap: 3px; color: #141414; font-size: 14px; text-decoration: underline; text-decoration-color: #d6d6d0;
+  text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color .18s ease-out;
+}
+.go:hover { text-decoration-color: #141414; }
+
+/* Arriving, the cards rise into place one after another, the picture first and its words just behind. */
+@keyframes rise { from { translate: 0 40px; } }
+@keyframes fade { from { opacity: 0; } }
+.project .card { animation: rise var(--enter) var(--ease-enter) calc(.18s + min(var(--i), 5) * .07s) both, fade var(--fade) var(--ease-fade) calc(.18s + min(var(--i), 5) * .07s) both; }
+.project .about { animation: rise var(--enter) var(--ease-enter) calc(.24s + min(var(--i), 5) * .07s) both, fade var(--fade) var(--ease-fade) calc(.24s + min(var(--i), 5) * .07s) both; }
+.project[data-vended] .card { animation: vended .7s var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .project:hover .card, .project[data-lit] .card { transform: none; transition: none; }
+  .project .card, .project .about, .project[data-vended] .card { animation: none; }
+}

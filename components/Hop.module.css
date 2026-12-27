@@ -1,0 +1,49 @@
+.part { display: contents; }
+
+/*
+ * A word starts as a Lego brick its own size: a row of studs along the top and a body with a light top edge and a darker
+ * foot. The brick snaps down with a little bounce, sits a beat, then pops: it swells and bursts into bits that fly off,
+ * and the word comes up where it was.
+ */
+.word { position: relative; display: inline-block; animation: word 760ms var(--d) both; }
+.word::before {
+  content: ""; position: absolute; pointer-events: none; left: -.1em; right: -.1em; top: -.06em; bottom: -.04em; transform-origin: 50% 85%;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in oklab, var(--c), white 14%) 0 .34em, transparent .34em .52em) .14em 0 / calc(100% - .28em) .2em no-repeat,
+    linear-gradient(color-mix(in oklab, var(--c), white 30%) 0 .07em, var(--c) .07em calc(100% - .13em), color-mix(in oklab, var(--c), black 24%) calc(100% - .13em)) 0 .19em / 100% calc(100% - .19em) no-repeat;
+  border-radius: .1em;
+  animation: brick 760ms var(--d) both;
+}
+/* The bits it bursts into, in its colour: one square shown eight times by its shadows, flung outwards and falling. */
+.word::after {
+  content: ""; position: absolute; pointer-events: none; left: 50%; top: 55%; width: .2em; height: .2em; margin: -.1em; border-radius: .04em;
+  animation: burst 760ms var(--d) both;
+}
+/* A word inside a link is a box of its own, so it takes the link's underline itself. */
+a .word { text-decoration: inherit; }
+
+@keyframes brick {
+  0% { opacity: 0; transform: translateY(-.6em) scale(.55); animation-timing-function: cubic-bezier(.5, 0, .9, .4); }
+  10% { opacity: 1; }
+  22% { transform: translateY(0) scale(1.08, .88); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  32%, 54% { opacity: 1; transform: none; }
+  60% { opacity: 1; transform: scale(1.12, 1.18); }
+  64%, 100% { opacity: 0; transform: scale(1.25); }
+}
+@keyframes burst {
+  0%, 60% { opacity: 0; box-shadow: 0 0 var(--c), 0 0 var(--c), 0 0 var(--c), 0 0 var(--c), 0 0 var(--c), 0 0 var(--c), 0 0 var(--c), 0 0 var(--c); }
+  63% { opacity: 1; box-shadow: -.3em -.2em var(--c), .3em -.2em var(--c), -.2em .2em var(--c), .2em .2em var(--c), 0 -.3em var(--c), -.4em 0 var(--c), .4em 0 var(--c), 0 .25em var(--c); }
+  100% { opacity: 0; box-shadow: -1.3em -.3em var(--c), 1.3em -.4em var(--c), -.9em .9em var(--c), 1em .8em var(--c), .1em -1em var(--c), -1.7em .5em var(--c), 1.7em .4em var(--c), -.1em 1.1em var(--c); }
+}
+/* Nothing said at the end, so the word comes up into whatever colour it has on the page. */
+@keyframes word {
+  0%, 62% { color: transparent; text-decoration-color: transparent; }
+}
+
+/* Held until the street sign has been put together, then they come. */
+:global(html[data-intro]) .word, :global(html[data-intro]) .word::before, :global(html[data-intro]) .word::after { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .word { animation: none; }
+  .word::before, .word::after { display: none; }
+}

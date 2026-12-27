@@ -1,0 +1,144 @@
+/* The whole screen, under the words. The colour is the one the baseplate fades into, so there is no edge to it. */
+.stage { position: absolute; inset: 0; overflow: hidden; background: #f4f4f1; }
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Come back to from another page, it isn't there until it has a picture, and then clears in quickly as the camera pulls
+   back, so it never pops onto an empty page. On a first visit the building instructions are its entrance, untouched. */
+.canvas[data-arriving] { opacity: 0; transition: opacity .28s var(--ease-out); }
+.canvas[data-arriving][data-ready] { opacity: 1; }
+
+/*
+ * Every time: the whole screen is a page of building instructions, white paper, over everything until the sign is built.
+ * Then the paper turns to the grey the baseplate fades into, and the words come in round it.
+ */
+:global(html[data-intro]) .stage, .stage[data-phase] { position: fixed; inset: 0; z-index: 20; }
+:global(html[data-intro]) .stage { background: #fff; }
+.stage[data-phase="settle"] { z-index: 1; transition: background-color .9s ease; }
+
+/* The hopping brick from the playground, small, while the instructions are on their way. */
+:global(html[data-intro]) .stage[data-waiting]::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 76px; height: 49px;
+  background: url("/brick.webp") center / contain no-repeat; animation: appear .2s .25s both, hop 1s .25s infinite;
+}
+@keyframes appear { from { opacity: 0; } }
+@keyframes hop {
+  0%, 100% { transform: none; animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  38% { transform: translateY(-26px) rotate(-5deg); animation-timing-function: cubic-bezier(.6, 0, .85, .4); }
+  72% { transform: scale(1.05, .93); animation-timing-function: ease-out; }
+}
+
+/* A step of the instructions: a box round the part, its number, and the pieces it takes. */
+.layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.step { position: absolute; left: 0; top: 0; border: 1.5px solid #2a8bff; border-radius: 10px; background: rgb(42 139 255 / .045); transform-origin: 50% 50%; will-change: transform, opacity; }
+/* In the box's corner, on a scrap of white, so it reads whatever it lands on. */
+.number { position: absolute; left: 7px; top: 7px; padding: 3px 7px 1px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 1px rgb(42 139 255 / .25); font: 400 36px/1 var(--font-label); color: #141414; }
+.part {
+  position: absolute; left: 50%; bottom: -14px; translate: -50% 0; padding: 5px 9px 4px; border-radius: 6px;
+  background: #2a8bff; color: #fff; font: 400 17px/1 var(--font-label); white-space: nowrap;
+}
+
+/* The same ways in, as links, for the keyboard and screen readers. Never seen: landing on one lights up its sign instead. */
+.ways a { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/*
+ * What pops up beside a sign when it is pointed at: dark cards, placed from where the sign is on the screen, which the
+ * scene keeps up to date as --sign-left, --sign-top, --sign-right and --sign-bottom.
+ */
+.card {
+  position: absolute; z-index: 5; pointer-events: none; padding: 8px; border-radius: 16px; background: #111113; color: #f4f4f0;
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / .45), 0 0 0 1px rgb(255 255 255 / .06);
+  font: 500 13px/1.3 var(--font-text); letter-spacing: -.015em; opacity: 0; scale: .94; translate: 0 4px; filter: blur(6px);
+  /* Gone quicker than it came: 120ms out. */
+  transition: opacity .12s var(--ease-out), scale .12s var(--ease-out), translate .12s var(--ease-out), filter .12s var(--ease-out);
+}
+/* Quick and soft in: 180ms, settling hard at the end, coming into focus as it comes. */
+.card[data-open] {
+  opacity: 1; scale: 1; translate: 0 0; filter: none;
+  transition: opacity var(--pop) var(--ease-out), scale var(--pop) var(--ease-out), translate var(--pop) var(--ease-out), filter var(--pop) var(--ease-out);
+}
+.card p { display: flex; align-items: center; gap: 6px; margin: 0; }
+
+/* The playground, below the arrow and out to its left. */
+/* By the arrow's own place, not by whichever sign is being pointed at: closing, it stays put when the pointer moves on. */
+.peek { width: 260px; left: calc(var(--play-left) - 34px); top: calc(var(--play-bottom) + 10px); transform-origin: 30% 0; }
+.bar { padding: 2px 4px 8px; color: #a6a6a0; }
+.peek img { display: block; width: 100%; height: auto; border-radius: 9px; }
+
+/* The brick that carries you to the work page: it pops up in the middle and the page turn flies it to the heading there. */
+.carry {
+  position: fixed; left: 50%; top: 50%; z-index: 40; width: 200px; translate: -50% -50%; pointer-events: none;
+  animation: carry .2s var(--ease-out) both;
+}
+@keyframes carry { from { opacity: 0; scale: .6; filter: blur(4px); } }
+
+/*
+ * The card for saying hi, out of the traffic light when it is clicked: grows from the light's corner and comes into focus,
+ * goes again quicker. It stays until a click elsewhere or Escape.
+ */
+.hello {
+  position: absolute; z-index: 6; width: 300px; padding: 14px; border-radius: 20px; background: #111113; color: #f4f4f0;
+  /* By the traffic light's own place, not by whichever sign is being pointed at: closing, it stays over the light. */
+  left: calc(var(--hi-right) - 300px); top: calc(var(--hi-top) - 14px); translate: 0 -100%; transform-origin: 85% 100%;
+  box-shadow: 0 22px 48px -18px rgb(0 0 0 / .5), 0 0 0 1px rgb(255 255 255 / .06);
+  font: 500 13px/1.3 var(--font-text); letter-spacing: -.015em;
+  opacity: 0; scale: .94; filter: blur(6px); visibility: hidden;
+  transition: opacity .12s var(--ease-out), scale .12s var(--ease-out), filter .12s var(--ease-out), visibility 0s .12s;
+}
+/*
+ * The gap between the card and the traffic light under it counts as the card, so the pointer can go from the light up to
+ * the card without ever being on neither, and the card needs no wait before it goes.
+ */
+.hello::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 20px; }
+.hello[data-open] { opacity: 1; scale: 1; filter: none; visibility: visible; transition: opacity var(--pop) var(--ease-out), scale var(--pop) var(--ease-out), filter var(--pop) var(--ease-out), visibility 0s; }
+/* The clock, then who to say hi to and the weather where he is. */
+.helloHead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.helloHead p { margin: 0; }
+.helloTitle { font-size: 15px; }
+.helloNow { display: flex; align-items: center; gap: 5px; margin-top: 4px !important; color: #8f8f89; font-weight: 400; white-space: nowrap; }
+/* The address, with a button to copy it that says when it has. */
+.address { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 12px; background: #1c1c1f; }
+.address > span { flex: 1; min-width: 0; overflow: hidden; color: #d8d8d2; text-overflow: ellipsis; white-space: nowrap; }
+.copy {
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 0; border-radius: 8px; background: #2a2a2e; color: #f4f4f0; cursor: pointer;
+  font: inherit; transition: background-color var(--hover) var(--ease-hover), color var(--pop) var(--ease-out), scale var(--press) var(--ease-out);
+}
+.copy:hover { background: #343439; }
+.copy:active { scale: .95; }
+.copy[data-copied] { color: #9cff57; }
+.copyIcon { display: grid; }
+.copyIcon svg { grid-area: 1 / 1; transition: opacity var(--pop) var(--ease-out), scale var(--pop) var(--ease-out), filter var(--pop) var(--ease-out); }
+.copyIcon svg[data-hide] { opacity: 0; scale: .5; filter: blur(2px); }
+.copyWord { display: grid; justify-items: start; }
+.copyWord span { grid-area: 1 / 1; transition: opacity var(--pop) var(--ease-out), translate var(--pop) var(--ease-out), filter var(--pop) var(--ease-out); }
+.copyWord span[data-hide] { opacity: 0; translate: 0 4px; filter: blur(2px); }
+.copyWord span:first-child[data-hide] { translate: 0 -4px; }
+@media (prefers-reduced-motion: reduce) { .copyWord span, .copyWord span[data-hide] { translate: none; filter: none; } }
+.write {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 10px 12px; border-radius: 12px; color: #f4f4f0; text-decoration: none;
+  transition: background-color var(--hover) var(--ease-hover);
+}
+.write:hover { background: #1c1c1f; }
+.write svg:last-child { margin-left: auto; color: #8f8f89; transition: color var(--hover) var(--ease-hover), translate var(--pop) var(--ease-nudge); }
+.write:hover svg:last-child { color: #f4f4f0; translate: 1px -1px; }
+.elsewhere { display: flex; gap: 4px; margin-top: 6px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .08); }
+.elsewhere a { display: inline-flex; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 8px; color: #b9b9b3; text-decoration: none; transition: color var(--hover) var(--ease-hover), background-color var(--hover) var(--ease-hover); }
+.elsewhere a:hover { color: #f4f4f0; background: #1c1c1f; }
+@media (prefers-reduced-motion: reduce) { .hello, .hello[data-open] { scale: 1; filter: none; transition: opacity .12s, visibility 0s; } }
+
+/* The brick clock, at the top of the card for saying hi. */
+.dial { width: 46px; height: 46px; flex: none; }
+
+@media (prefers-reduced-motion: reduce) { .card { transition: opacity .16s; scale: 1; translate: 0 0; filter: none; } .tip { transition: none; } .tip span { animation: none; } }
+
+/* What a sign does, next to the pointer. It trails the pointer a moment behind rather than sticking to it, and pops in. */
+.tip {
+  /* Up and to the right of the pointer, so it never sits on what the sign is doing. */
+  position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; margin: -38px 0 0 16px;
+  transition: transform var(--hover) var(--ease-hover);
+}
+/* From the keyboard, at the middle of the sign, where a pointer on it would be, and moving with it. */
+.tip[data-keys] { transform: translate(calc((var(--sign-left) + var(--sign-right)) / 2), calc((var(--sign-top) + var(--sign-bottom)) / 2)); }
+.tip span {
+  display: block; padding: 8px 13px; border-radius: 999px; background: #191919; color: #fff; font: 500 13px/1 var(--font-text); white-space: nowrap;
+  transform-origin: 0 100%; animation: pop .16s var(--ease-out) both;
+}
+@keyframes pop { from { opacity: 0; scale: .6; filter: blur(4px); } }

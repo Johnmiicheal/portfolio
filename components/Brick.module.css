@@ -1,0 +1,91 @@
+/* Glossy ABS plastic. A brick sets --top, --base, --bottom and --ink, and everything here is lit from those. */
+.slot { display: block; flex: none; }
+
+.press {
+  position: relative; display: block; width: 100%; height: 64px; padding: 0;
+  border: 0; border-radius: 2px; background: none; color: inherit;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform .14s cubic-bezier(.34, 1.56, .64, 1);
+}
+.press:active:not([aria-disabled="true"]) { transform: translateY(1.5px) scale(.97); }
+
+.brick { --lit: 12px; --band: 8px; position: absolute; inset: 0; display: block; color: var(--ink); will-change: transform, opacity; }
+
+.tile { --lit: 5px; --band: 5px; position: relative; display: inline-block; padding: var(--lit) 0 0; color: var(--ink); }
+
+/* The lit plane the studs stand on: a pale back edge, and a sharp corner where it meets the front. */
+.top {
+  position: absolute; inset: 0 0 auto; height: var(--lit);
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, var(--top) 0%, var(--top) 60%, var(--base) 180%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / .6),
+    inset 0 -1px 0 rgb(255 255 255 / .5),
+    inset 2px 0 2px -1px rgb(255 255 255 / .2),
+    inset -2px 0 2px -1px rgb(0 0 0 / .16);
+}
+
+/* 24 wide on a 42 pitch. The cap is an ellipse 9 high, on a wall 8 high. */
+.stud { position: absolute; bottom: 3px; margin-left: 9px; width: 24px; height: 17px; }
+.stud i { position: absolute; left: 0; right: 0; }
+.stud .contact {
+  left: -2px; right: -2px; bottom: -3px; height: 5.6px; border-radius: 50%;
+  background: radial-gradient(50% 100% at 50% 100%, rgb(10 12 16 / .24) 0%, rgb(10 12 16 / .1) 55%, transparent 78%);
+}
+.stud .wall {
+  top: 4.5px; bottom: 0; border-radius: 0 0 12px 12px / 0 0 4.5px 4.5px;
+  background: linear-gradient(90deg, var(--bottom) 0%, var(--base) 26%, var(--top) 50%, var(--base) 74%, var(--bottom) 100%);
+}
+.stud .cap {
+  top: 0; height: 9px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(180deg, var(--top) 10%, var(--base) 115%);
+  box-shadow: inset 0 1px 1px rgb(255 255 255 / .75), inset 0 -1px 1px rgb(0 0 0 / .12);
+}
+.stud .cap::after {
+  content: ""; width: 13.44px; height: 5.04px; border-radius: 50%;
+  box-shadow: inset 0 1px 1.5px rgb(0 0 0 / .16), inset 0 -.5px 0 rgb(255 255 255 / .7);
+}
+
+.front {
+  position: absolute; inset: var(--lit) 0 0; display: block; overflow: hidden;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(180deg, var(--base) 0%, var(--base) 66%, var(--bottom) 160%);
+  box-shadow: 0 2px 3px rgb(30 32 40 / .12), inset 2px 0 2px -1px rgb(255 255 255 / .16), inset -2px 0 2px -1px rgb(0 0 0 / .18);
+}
+.tile .front { position: relative; inset: auto; }
+/* One soft sweep of light across the plastic, and the band moulded along the foot. */
+.front::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .16) 43%, rgb(255 255 255 / .04) 52%, transparent 62%);
+}
+.front::after { content: ""; position: absolute; inset: auto 0 0; height: var(--band); background: var(--bottom); box-shadow: inset 0 1px 0 rgb(0 0 0 / .12); }
+
+.face { position: relative; z-index: 1; display: grid; place-items: center; height: calc(100% - var(--band)); font-size: var(--label); line-height: 1; white-space: nowrap; }
+.tile .face { height: auto; min-height: 36px; margin-bottom: var(--band); padding: 6px 13px 7px; }
+.layer { grid-area: 1 / 1; display: grid; place-items: center; }
+
+.tile[data-cap] { display: block; }
+
+/* A key and what it does, pushed together. */
+.prompt { display: inline-block; }
+.prompt .press { display: flex; gap: 2px; width: auto; height: auto; }
+.tapping { display: block; min-width: 42px; animation: tapping 1.5s infinite; }
+@keyframes tapping {
+  0%, 45%, 100% { translate: 0 0; animation-timing-function: cubic-bezier(.6, 0, .8, .2); }
+  15%, 24% { translate: 0 5px; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+}
+.together { display: inline-flex; align-items: end; gap: 2px; }
+@media (prefers-reduced-motion: reduce) { .tapping { animation: none; } }
+
+/* Bricks in a stack. The lid shows its studs; every row under it hides its lit top beneath the one above. */
+.lid { position: relative; z-index: 50; flex: none; height: 88px; }
+.lid .top { padding-left: 3px; }
+.lid .stud { margin-left: 12px; }
+.lid .face, .row .face { display: block; place-items: normal; white-space: normal; }
+.lid .face { padding: 0 18px; display: flex; align-items: center; }
+
+.row { --lit: 12px; --band: 7px; position: relative; margin-top: -12px; padding-top: var(--lit); color: var(--ink); will-change: transform, opacity; }
+.row .front { position: relative; inset: auto; }
+.row .face { height: auto; margin-bottom: var(--band); padding: 14px 18px 16px; }
+.row[data-bare] .face { padding: 0; }
+.row .front::before { display: none; }

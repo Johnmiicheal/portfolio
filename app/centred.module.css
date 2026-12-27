@@ -1,0 +1,61 @@
+/* A page with one column down its middle: a label, a big heading, a fine line, and what goes under it. */
+.page {
+  position: relative; min-height: 100dvh; display: grid; place-items: center; padding: 120px 40px 96px;
+  background: #fff; color: #141414; font-family: var(--font-text); font-size: 15px; line-height: 1.5; letter-spacing: -.015em;
+}
+
+.column { width: min(640px, 100%); text-align: center; }
+.label { margin: 0 0 18px; color: var(--ink-soft); font: 500 14px/1 var(--font-text); letter-spacing: -.005em; }
+
+/* Black for what matters, grey for the words in between, like somebody saying it. */
+.lead { margin: 0; font: 500 54px/1.06 var(--font-text); letter-spacing: -.035em; text-wrap: balance; }
+.lead .soft { display: block; margin-top: 6px; color: var(--ink-faint); font-size: .62em; line-height: 1.2; letter-spacing: -.025em; }
+.lead b { font-weight: 500; color: #141414; }
+.with { white-space: nowrap; }
+.icon { display: inline-block; width: .62em; height: .52em; margin: 0 .16em 0 .04em; vertical-align: .02em; }
+
+.rule { width: 100%; height: 1px; margin: 36px 0 28px; border: 0; background: #e4e4df; }
+
+.text p { max-width: 540px; margin: 0 auto 12px; color: #74746f; }
+.text a { color: #141414; text-decoration: underline; text-decoration-color: #d6d6d0; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color .18s ease-out; }
+.text a:hover { text-decoration-color: #141414; }
+/* A small arrow that slides in after a link when it is pointed at: it says the link goes somewhere. */
+.text a { position: relative; }
+.text a::after {
+  content: ""; position: absolute; right: -.5em; top: -.16em; width: .44em; height: .44em; background: currentColor; opacity: 0; translate: -3px 3px; pointer-events: none;
+  -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+  transition: translate var(--pop) var(--ease-nudge), opacity .14s var(--ease-out);
+}
+.text a:hover::after { opacity: 1; translate: 0 0; }
+.page { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 8 8 2M3.5 2H8v4.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+/* Underlines come once their words have landed. */
+@keyframes line { from { text-decoration-color: transparent; } }
+.text a { animation: line 700ms calc(var(--d, 0ms) + 450ms) backwards; }
+
+/* Where he has worked and studied: a name, what it was, and when, on one line each. */
+.lists { display: grid; gap: 40px; margin-top: 56px; text-align: left; }
+.heading { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #ecece7; font: 600 14px/1 var(--font-text); letter-spacing: -.005em; }
+.rows { margin: 0; padding: 0; list-style: none; }
+.rows li { display: flex; align-items: baseline; gap: 10px; padding: 5px 0; transition: opacity var(--hover) var(--ease-hover); }
+/* Pointing at one row, the others step back. */
+.rows:hover li:not(:hover) { opacity: .45; }
+.rows strong { font-weight: 500; white-space: nowrap; }
+.rows .what { min-width: 0; overflow: hidden; color: var(--ink-soft); white-space: nowrap; text-overflow: ellipsis; }
+.rows time { margin-left: auto; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The ways to reach him, big, one under another. */
+.links { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.links a { display: inline-flex; align-items: center; gap: 4px; color: #141414; font: 500 22px/1.25 var(--font-text); letter-spacing: -.01em; text-decoration: none; }
+.links a svg { color: #8a8a84; transition: color var(--hover) var(--ease-hover), translate var(--pop) var(--ease-nudge); }
+.links a:hover { text-decoration: underline; text-decoration-color: #d6d6d0; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.links a:hover svg { color: #141414; translate: 1px -1px; }
+.time { display: flex; justify-content: center; margin-top: 36px; }
+
+/* Arriving, the column comes up a block at a time: a long settle, a quicker fade, each block a beat after the last. */
+@keyframes rise { from { opacity: 0; translate: 0 18px; } }
+.column > * { animation: rise var(--enter) var(--ease-enter) both, fade var(--fade) var(--ease-fade) both; }
+@keyframes fade { from { opacity: 0; } }
+.column > :nth-child(2) { animation-delay: .06s; } .column > :nth-child(3) { animation-delay: .12s; } .column > :nth-child(4) { animation-delay: .18s; }
+.column > :nth-child(5) { animation-delay: .24s; } .column > :nth-child(n + 6) { animation-delay: .3s; }
+
+@media (prefers-reduced-motion: reduce) { .text a, .column > * { animation: none; } .text a::after { transition: none; } }

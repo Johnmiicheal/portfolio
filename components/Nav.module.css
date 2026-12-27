@@ -1,0 +1,34 @@
+/* Stacked in the top right corner, right-aligned. Grey, and black for the page you are on or pointing at. */
+.nav {
+  position: fixed; top: 40px; right: 40px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
+  transition: opacity .2s var(--ease-out);
+}
+/* Colour only on hover, 150ms, easing out: nothing jumps. Coming in, each one a beat after the one above. */
+.nav a, .nav .sound {
+  color: var(--ink-soft); font: 500 15px/1 var(--font-text); letter-spacing: -.01em; text-decoration: none;
+  transition: color var(--hover) var(--ease-hover), opacity var(--fade) var(--ease-fade) calc(var(--i, 0) * 45ms), translate var(--enter) var(--ease-enter) calc(var(--i, 0) * 45ms), scale var(--press) var(--ease-out);
+}
+.nav a:hover, .nav a[aria-current] { color: #141414; }
+:global(html[data-intro]) .nav a, :global(html[data-intro]) .nav .sound { opacity: 0; translate: 0 10px; }
+
+/* The sound switch, under the pages: a speaker, grey, black when pointed at, the same 150ms as the links. */
+.sound {
+  position: relative; display: grid; place-items: center; width: 28px; height: 28px; margin: 6px -5px 0 0; padding: 0; border: 0; border-radius: 8px;
+  background: none; cursor: pointer;
+}
+.sound:hover { color: #141414; background: rgb(0 0 0 / .05); }
+.sound:active { scale: .92; }
+.sound:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+/* On and off are both there, one over the other: switching, one goes small and soft as the other comes into focus. */
+.sound svg { grid-area: 1 / 1; transition: opacity var(--pop) var(--ease-out), scale var(--pop) var(--ease-out), filter var(--pop) var(--ease-out); }
+.sound svg[data-hide] { opacity: 0; scale: .6; filter: blur(3px); }
+
+@media (prefers-reduced-motion: reduce) { .nav, .nav a { transition: none; } }
+
+/* The round button home, in the top left, level with the pages in the top right, and in that one place on every page. */
+.back {
+  position: fixed; top: 30px; left: 40px; z-index: 30; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: #f1f1ee; color: #141414; transition: background-color var(--hover) var(--ease-hover), scale var(--press) var(--ease-out);
+}
+.back:hover { background: #e7e7e2; }
+.back:active { scale: .94; }
